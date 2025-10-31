@@ -5,15 +5,10 @@
  */
 package burgershop;
 
-/**
- *
- * @author pc
- */
 class List {
 
     private Burger[] burgerArray;
     private Node first;
-    //private Node next;
 
     public boolean add(Burger burger) {
         return add(size(), burger);
@@ -50,49 +45,6 @@ class List {
 
     public boolean addNewBurger(Burger burger) {
         return add(burger);
-    }
-
-    public Burger searchBurger(String orderId) {
-        Node temp = first;
-        while (temp != null) {
-            Burger burger = temp.burger;
-            if (burger.getOrderId().equalsIgnoreCase(orderId)) {
-                return burger;
-            }
-            temp = temp.next;
-        }
-        return null;
-    }
-
-    public Burger searchCustomer(String custId) {
-        Node temp = first;
-        while (temp != null) {
-            Burger burger = temp.burger;
-            if (burger.getCustomerId().equals(custId)) {
-                return burger;
-            }
-            temp = temp.next;
-        }
-        return null;
-    }
-
-    public String updateOrder(String orderId, int qty, int newStatus) {
-        Node temp = first;
-
-        while (temp != null) {
-            Burger burger = temp.burger;
-            if (burger.getOrderId().equalsIgnoreCase(orderId)) {
-                if (burger.getOrderStatus() == Burger.DELIVERED
-                        || burger.getOrderStatus() == Burger.CANCELED) {
-                    return "This order is already Delivered or Cancelled.";
-                }
-                burger.setQty(qty);
-                burger.setOrderStatus(newStatus);
-                return "Order ID: " + orderId + " successfully updated!";
-            }
-            temp = temp.next;
-        }
-        return "Couldn't find the order ID.";
     }
 
     public void printList() {

@@ -104,5 +104,60 @@ public class BurgerController {
         }
         return burgerList;
     }
+    public static String[][] getBestCustomers() throws IOException {
+        Scanner input = new Scanner(new File("Burger.txt"));
+        String[][] custArray = new String[0][3]; 
+        int count = 0;
+
+        while (input.hasNext()) {
+            String line = input.nextLine();
+            if (line.trim().isEmpty()) continue;
+            String[] data = line.split(",");
+            String custId = data[1];
+            String custName = data[2];
+            int tot = 500*Integer.parseInt(data[3]);
+
+            boolean found = false;
+            for (int i = 0; i < count; i++) {
+                if (custArray[i][0].equals(custId)) {
+                    int total = Integer.parseInt(custArray[i][2]);
+                    custArray[i][2] = Integer.toString(total + tot);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                if (count >= custArray.length) {
+                    custArray = extendArray(custArray);
+                }
+                            custArray[count][0] = custId;
+                custArray[count][1] = custName;
+                custArray[count][2] = Integer.toString(tot);
+                count++;
+            }
+        }
+        input.close();
+
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - i - 1; j++) {
+                int total1 = Integer.parseInt(custArray[j][2]);
+                int total2 = Integer.parseInt(custArray[j + 1][2]);
+                if (total1 < total2) {
+                    String[] temp = custArray[j];
+                    custArray[j] = custArray[j + 1];
+                    custArray[j + 1] = temp;
+                }
+            }
+        }
+        return custArray;
+    }
+    public static String[][] extendArray(String[][] custArray) {
+        int newSize = (custArray.length == 0) ? 1 : custArray.length * 2;
+        String[][] tempCustArray = new String[newSize][3];
+        for (int i = 0; i < custArray.length; i++) {
+            tempCustArray[i] = custArray[i];
+        }
+        return tempCustArray;
+    }
     
 }
